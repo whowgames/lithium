@@ -739,7 +739,7 @@ class MongoDBNew extends \lithium\data\Source {
 					'limit' => $args['limit'],
 					'skip' => $args['offset'],
 					'projection' => array_reduce(array_keys($fields), $_convert_fields, []),
-				]
+				] + \array_intersect_key($options, ['collation' => true])
 			);
 
 			$result = $self->invokeMethod('_instance', array('result', ['resource' => $result, 'bucket' => $bucket]));

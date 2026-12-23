@@ -292,6 +292,18 @@ class MongoDBNewTest extends \lithium\test\Unit {
 		$this->_db->connection = $connection;
 	}
 
+	public function testReadWithCollation() {
+		$collation = array('locale' => 'en', 'strength' => 2);
+
+		$this->_db->read($this->_query, \compact('collation'));
+		$query = \array_pop($this->_db->connection->queries);
+		$this->assertEqual($collation, $query['options']['collation']);
+
+		$this->_db->read($this->_query);
+		$query = \array_pop($this->_db->connection->queries);
+		$this->assertFalse(isset($query['options']['collation']));
+	}
+
 	public function testUpdate() {
 		$model = $this->_model;
 		$data = array('title' => 'Test Post');
